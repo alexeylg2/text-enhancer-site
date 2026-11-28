@@ -680,6 +680,14 @@ const FEEDBACK = "https://tally.so/r/M11B7E";
 // «Що нового»: новые версии — сверху. kind: new — новое, improved — улучшено, fixed — исправлено.
 // Пишем для пользователей, а не о коде; служебные релизы без заметных изменений не добавляем.
 const CHANGES = [
+  { v: "0.5.0 (91)", date: "2026-11-29", items: [
+    { kind: "improved",
+      ua: "У списках моделей спершу хмарні моделі, локальні (LM Studio, Ollama) — наприкінці.",
+      en: "Model lists show cloud models first and local ones (LM Studio, Ollama) last." },
+    { kind: "improved",
+      ua: "На Mac з Intel більше не пропонується LM Studio — він працює лише на Mac із процесором Apple. Інсталяції, де він стояв за замовчуванням, переходять на безкоштовні запити Harno.",
+      en: "Intel Macs no longer offer LM Studio, which only runs on Apple silicon. Installations that used it by default switch to Harno's free requests." },
+  ] },
   { v: "0.5.0 (89)", date: "2026-11-28", items: [
     { kind: "improved",
       ua: "У безкоштовних запитах «Колорит» пише Claude Sonnet — текст виходить живішим; решта стилів працює на Claude Haiku.",
