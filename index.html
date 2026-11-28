@@ -560,7 +560,7 @@ footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
         <div>
           <h2 data-i18n="p.title">Ваш текст — тільки ваш</h2>
-          <p data-i18n="p.text">З LM Studio чи Ollama текст узагалі не залишає ваш Mac. Хмарним моделям за вашим ключем він передається напряму, без проміжних серверів, а ключі API зберігаються у Зв'язці ключів macOS. Перші 50 безкоштовних запитів ідуть до Claude через сервер Harno: він не зберігає тексти, а лише рахує запити за випадковим номером інсталяції. Раз на добу застосунок перевіряє оновлення — ми рахуємо лише кількість таких перевірок за день, без IP-адрес та ідентифікаторів. Більше він нічого не надсилає й нічого про вас не збирає.</p>
+          <p data-i18n="p.text">З LM Studio чи Ollama текст узагалі не залишає ваш Mac. Хмарним моделям за вашим ключем він передається напряму, без проміжних серверів, а ключі API зберігаються у Зв'язці ключів macOS. Перші 100 безкоштовних запитів ідуть до Claude через сервер Harno: він не зберігає тексти, а лише рахує запити за випадковим номером інсталяції. Раз на добу застосунок перевіряє оновлення — ми рахуємо лише кількість таких перевірок за день, без IP-адрес та ідентифікаторів. Більше він нічого не надсилає й нічого про вас не збирає.</p>
         </div>
       </div>
     </div>
@@ -584,7 +584,7 @@ footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
         </li>
         <li>
           <h3 data-i18n="i.4.title">Надайте доступ і підключіть модель</h3>
-          <p data-i18n="i.4.text">Дозвольте «Універсальний доступ» — щоб застосунок міг брати виділений текст. Перші 50 запитів працюють одразу, без налаштувань. Далі додайте ключ API або запустіть LM Studio чи Ollama.</p>
+          <p data-i18n="i.4.text">Дозвольте «Універсальний доступ» — щоб застосунок міг брати виділений текст. Перші 100 запитів працюють одразу, без налаштувань. Далі додайте ключ API або запустіть LM Studio чи Ollama.</p>
         </li>
       </ol>
       <div class="install-cta">
@@ -633,7 +633,7 @@ footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
         </details>
         <details>
           <summary data-i18n="q.1.q">Це справді безкоштовно?</summary>
-          <p data-i18n="q.1.a">Так, застосунок безкоштовний, а перші 50 запитів працюють без ключа — через наш сервер. Далі хмарні моделі ви оплачуєте напряму в сервісі за своїм ключем API — зазвичай це частки цента за запит. LM Studio, Ollama й локальні моделі безкоштовні.</p>
+          <p data-i18n="q.1.a">Так, застосунок безкоштовний, а перші 100 запитів працюють без ключа — через наш сервер. Далі хмарні моделі ви оплачуєте напряму в сервісі за своїм ключем API — зазвичай це частки цента за запит. LM Studio, Ollama й локальні моделі безкоштовні.</p>
         </details>
         <details>
           <summary data-i18n="q.2.q">Який потрібен Mac?</summary>
@@ -680,6 +680,14 @@ const FEEDBACK = "https://tally.so/r/M11B7E";
 // «Що нового»: новые версии — сверху. kind: new — новое, improved — улучшено, fixed — исправлено.
 // Пишем для пользователей, а не о коде; служебные релизы без заметных изменений не добавляем.
 const CHANGES = [
+  { v: "0.5.0 (87)", date: "2026-11-28", items: [
+    { kind: "new",
+      ua: "Harno працює одразу після встановлення: нові інсталяції починають з безкоштовних запитів через сервер Harno, без жодних налаштувань. Якщо у вікні знайомства підключити свою модель, стилі працюватимуть через неї. Наявні інсталяції залишаються на своїй моделі.",
+      en: "Harno works right after install: new installations start with free requests through Harno's server, no setup needed. If you connect your own model in the welcome window, styles use it instead. Existing installations keep their current model." },
+    { kind: "improved",
+      ua: "100 безкоштовних запитів замість 50 — зокрема для тих, хто вже частину використав.",
+      en: "100 free requests instead of 50 — including for those who already used some." },
+  ] },
   { v: "0.5.0 (85)", date: "2026-11-28", items: [
     { kind: "new",
       ua: "Перші 50 запитів працюють одразу, без налаштувань: виберіть Harno в меню моделі внизу вікна — нові інсталяції роблять це самі, якщо нічого іншого не налаштовано. Запити йдуть до Claude через сервер Harno, який не зберігає тексти й лише рахує запити за випадковим номером інсталяції. Коли вони закінчаться, підключіть локальну модель безкоштовно або хмарну за своїм ключем.",
@@ -976,7 +984,7 @@ const EN = {
   "f.6.title": "History",
   "f.6.text": "Your last 50 results are always at hand in the app menu.",
   "p.title": "Your text stays yours",
-  "p.text": "With LM Studio or Ollama, your text never leaves your Mac. Cloud models you use with your own key receive it directly, with no servers in between, and API keys are stored in the macOS Keychain. The first 50 free requests go to Claude through the Harno server: it doesn't store texts and only counts requests by a random installation number. Once a day the app checks for updates — we only count how many checks happen each day, with no IP addresses or identifiers. Other than that, it sends nothing and collects nothing about you.",
+  "p.text": "With LM Studio or Ollama, your text never leaves your Mac. Cloud models you use with your own key receive it directly, with no servers in between, and API keys are stored in the macOS Keychain. The first 100 free requests go to Claude through the Harno server: it doesn't store texts and only counts requests by a random installation number. Once a day the app checks for updates — we only count how many checks happen each day, with no IP addresses or identifiers. Other than that, it sends nothing and collects nothing about you.",
   "i.title": "Set up in two minutes",
   "i.1.title": "Download",
   "i.1.text": "Click Download and open Harno.dmg.",
@@ -985,7 +993,7 @@ const EN = {
   "i.3.title": "Open it",
   "i.3.text": "Harno is notarized by Apple, so macOS only asks whether to open an app downloaded from the internet — click Open.",
   "i.4.title": "Grant access and connect a model",
-  "i.4.text": "Allow Accessibility so the app can pick up the selected text. The first 50 requests work right away, with no setup. After that, add an API key or start LM Studio or Ollama.",
+  "i.4.text": "Allow Accessibility so the app can pick up the selected text. The first 100 requests work right away, with no setup. After that, add an API key or start LM Studio or Ollama.",
   "cli.title": "For advanced users: install from Terminal",
   "cli.text": "One command downloads the latest version, puts it in Applications and opens it. Run it again to update.",
   "cli.copy": "Copy",
@@ -999,7 +1007,7 @@ const EN = {
   "q.0.q": "What does “beta” mean?",
   "q.0.a": "The app is already used every day by our team, but we're still polishing it and ship updates often. Small rough edges are possible — if something goes wrong, write to us.",
   "q.1.q": "Is it really free?",
-  "q.1.a": "Yes, the app is free, and the first 50 requests work without a key — through our server. After that, you pay cloud providers directly through your own API key — usually a fraction of a cent per request. LM Studio, Ollama and local models are free.",
+  "q.1.a": "Yes, the app is free, and the first 100 requests work without a key — through our server. After that, you pay cloud providers directly through your own API key — usually a fraction of a cent per request. LM Studio, Ollama and local models are free.",
   "q.2.q": "Which Mac do I need?",
   "q.2.a": "macOS 14 Sonoma or later, on Apple Silicon or Intel.",
   "q.3.q": "Where does my text go?",
