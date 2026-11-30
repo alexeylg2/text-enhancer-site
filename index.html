@@ -680,6 +680,14 @@ const FEEDBACK = "https://tally.so/r/M11B7E";
 // «Що нового»: новые версии — сверху. kind: new — новое, improved — улучшено, fixed — исправлено.
 // Пишем для пользователей, а не о коде; служебные релизы без заметных изменений не добавляем.
 const CHANGES = [
+  { v: "0.5.0 (95)", date: "2026-11-30", items: [
+    { kind: "improved",
+      ua: "Безкоштовні запити тепер обробляє Claude Sonnet для всіх стилів — текст виходить якіснішим.",
+      en: "The free requests now run on Claude Sonnet for every style, for better text." },
+    { kind: "improved",
+      ua: "«Налаштування → Моделі» стали компактнішими: підключені моделі показано повністю, решту згорнуто в «Підключити ще» — розгорніть, щоб додати ключ або встановити локальну модель.",
+      en: "Settings → Models is more compact: connected models are shown in full, the rest are folded under Connect more — expand one to add a key or set up a local model." },
+  ] },
   { v: "0.5.0 (93)", date: "2026-11-29", items: [
     { kind: "new",
       ua: "У вікні знайомства з'явився четвертий крок — стиль за замовчуванням: гаряча клавіша одразу застосує його до виділеного тексту. Можна й не вибирати — тоді вікно відкриється зі списком стилів.",
